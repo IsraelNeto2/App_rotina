@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minha Rotina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="tag">ROTINA PESSOAL</p>
+        <h1>Foco para estudo, trabalho e projetos.</h1>
+        <p class="subtitle">
+          Organize suas prioridades, acompanhe progresso e finalize tarefas de forma
+          objetiva todos os dias.
+        </p>
+      </header>
+
+      <section class="panel form-panel">
+        <h2>Nova rotina</h2>
+        <form id="routine-form">
+          <label>
+            Titulo
+            <input id="title" name="title" type="text" minlength="3" maxlength="120" required />
+          </label>
+
+          <label>
+            Categoria
+            <select id="category" name="category" required>
+              <option value="estudo">Estudo</option>
+              <option value="trabalho">Trabalho</option>
+              <option value="projeto_pessoal">Projeto pessoal</option>
+            </select>
+          </label>
+
+          <label>
+            Notas
+            <textarea id="notes" name="notes" rows="3" maxlength="240"></textarea>
+          </label>
+
+          <button type="submit">Adicionar rotina</button>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Minhas rotinas</h2>
+          <span id="summary">Carregando...</span>
+        </div>
+
+        <div class="filters">
+          <button class="chip active" data-filter="todas">Todas</button>
+          <button class="chip" data-filter="estudo">Estudo</button>
+          <button class="chip" data-filter="trabalho">Trabalho</button>
+          <button class="chip" data-filter="projeto_pessoal">Projeto pessoal</button>
+          <button class="chip" data-filter="concluidas">Concluidas</button>
+        </div>
+
+        <ul id="routine-list" class="routine-list"></ul>
+      </section>
+    </main>
+
+    <template id="routine-item-template">
+      <li class="routine-item">
+        <div class="routine-main">
+          <p class="routine-title"></p>
+          <p class="routine-meta"></p>
+          <p class="routine-notes"></p>
+        </div>
+        <div class="routine-actions">
+          <button class="btn-toggle" type="button">Concluir</button>
+          <button class="btn-delete" type="button">Remover</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
