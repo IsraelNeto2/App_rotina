@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
-import { routineStore } from "../data/routineStore";
+import { routineStore } from "../repository/routineRepository";
 
 const routineSchema = z.object({
   title: z
